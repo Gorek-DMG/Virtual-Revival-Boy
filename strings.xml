@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <bool name="spanish">true</bool>
+    <string name="folder">Elegir carpeta</string>
+    <string name="adjust">Ajustar visor</string>
+    <string name="controls">Botones</string>
+    <string name="flip">Girar la imagen 180° (móvil del revés en las gafas)</string>
+    <string name="no_pad">Sin mando conectado</string>
+    <string name="pad">● %1$s</string>
+    <string name="hint">En las gafas: los dos sticks a la vez abren el ajuste de imagen; – y + a la vez, el menú.</string>
+    <string name="choose_first">Elige la carpeta del móvil donde tienes tus juegos (.vb o .zip).</string>
+    <string name="searching">Buscando juegos…</string>
+    <string name="none_found">En esa carpeta no hay ningún juego .vb ni .zip.</string>
+    <string name="no_picker">Este móvil no tiene selector de carpetas.</string>
+    <string name="controls_hint">Pulsa un botón del mando para ver cuál es. Para cambiarlo, toca una fila y pulsa el botón nuevo. Los nombres son los de un mando de Nintendo.</string>
+    <string name="press">pulsa un botón…</string>
+    <string name="reset">Restablecer</string>
+    <string-array name="buttons">
+        <item>Cruceta arriba</item>
+        <item>Cruceta abajo</item>
+        <item>Cruceta izquierda</item>
+        <item>Cruceta derecha</item>
+        <item>A (el de la derecha)</item>
+        <item>B (el de abajo)</item>
+        <item>X (el de arriba)</item>
+        <item>Y (el de la izquierda)</item>
+        <item>L</item>
+        <item>R</item>
+        <item>ZL</item>
+        <item>ZR</item>
+        <item>Pulsar stick izquierdo</item>
+        <item>Pulsar stick derecho</item>
+        <item>– (Select)</item>
+        <item>+ (Start)</item>
+    </string-array>
+</resources>

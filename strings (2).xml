@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Virtual Revival Boy</string>
+    <bool name="spanish">false</bool>
+    <string name="folder">Choose folder</string>
+    <string name="adjust">Adjust viewer</string>
+    <string name="controls">Buttons</string>
+    <string name="flip">Rotate the picture 180° (phone upside down in the viewer)</string>
+    <string name="no_pad">No controller connected</string>
+    <string name="pad">● %1$s</string>
+    <string name="hint">In the viewer: press both sticks together to adjust the picture; press – and + together for the menu.</string>
+    <string name="choose_first">Choose the folder on your phone that holds your games (.vb or .zip).</string>
+    <string name="searching">Looking for games…</string>
+    <string name="none_found">There are no .vb or .zip games in that folder.</string>
+    <string name="no_picker">This phone has no folder picker.</string>
+    <string name="controls_hint">Press a button on the controller to see which one it is. To change it, tap a row and press the new button. Names are those of a Nintendo controller.</string>
+    <string name="press">press a button…</string>
+    <string name="reset">Restore defaults</string>
+    <string-array name="buttons">
+        <item>D-pad up</item>
+        <item>D-pad down</item>
+        <item>D-pad left</item>
+        <item>D-pad right</item>
+        <item>A (right one)</item>
+        <item>B (bottom one)</item>
+        <item>X (top one)</item>
+        <item>Y (left one)</item>
+        <item>L</item>
+        <item>R</item>
+        <item>ZL</item>
+        <item>ZR</item>
+        <item>Left stick click</item>
+        <item>Right stick click</item>
+        <item>– (Select)</item>
+        <item>+ (Start)</item>
+    </string-array>
+</resources>

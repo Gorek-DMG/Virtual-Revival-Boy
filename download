@@ -1,0 +1,11 @@
+.gradle/
+build/
+.cxx/
+.idea/
+local.properties
+*.apk
+# Never commit games
+*.vb
+*.vboy
+*.srm
+*.state
