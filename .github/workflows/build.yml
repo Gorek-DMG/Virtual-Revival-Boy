@@ -1,0 +1,71 @@
+name: Build APK
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      N: 1.0.${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@v6
+      - name: Restore folders (first upload only)
+        run: |
+          [ -f app/build.gradle ] && exit 0
+          A=app/src/main R=app/src/main/res V=app/src/main/cpp/beetle-vb
+          M=$V/mednafen L=$V/libretro-common
+          to() { mkdir -p "$1"; git mv "${@:2}" "$1/"; }
+          as() { mkdir -p "$(dirname "$2")"; git mv "$1" "$2"; }
+          as download .gitignore
+          as icon.xml $R/mipmap-anydpi-v26/icon.xml
+          as "icon (3).xml" $R/drawable/icon.xml
+          as strings.xml $R/values-es/strings.xml
+          as "strings (2).xml" $R/values/strings.xml
+          as "build (1).gradle" app/build.gradle
+          to $R/drawable item.xml
+          to $R/layout controls.xml main.xml row.xml
+          to $R/values styles.xml
+          to $R/xml locales.xml
+          to $A AndroidManifest.xml
+          to $A/java/io/github/virtualrevivalboy *.java
+          to app *.keystore
+          to docs *.png
+          to gradle/wrapper gradle-wrapper.*
+          to $L/compat compat_*
+          to $L/include boolean.h libretro.h retro_*
+          to $L/include/compat msvc.h strl.h
+          to $V libretro* vb_games.h
+          to $M/hw_cpu/v810/fpu-new softfloat*
+          to $M/hw_cpu/v810 v810_*
+          to $M/include/blip Blip_Buffer.h
+          to $M/sound Blip_Buffer.c
+          to $M/vb input.* timer.* vb.h vip* vsu.*
+          to $M/video surface.h
+          to $M git.h masmem.h math_ops.h mednafen* mempatcher* settings.[ch] state*
+          to $A/cpp CMakeLists.txt *.cpp *.h
+          git rm -q build.yml
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git commit -qm "Restore project folders"
+          git push
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Android tools
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "platforms;android-35" "build-tools;35.0.0" "ndk;27.2.12479018" "cmake;3.22.1" > /dev/null
+      - name: Build
+        run: |
+          bash ./gradlew --no-daemon assembleRelease
+          cp app/build/outputs/apk/release/app-release.apk VirtualRevivalBoy-$N.apk
+      - uses: actions/upload-artifact@v6
+        with:
+          name: VirtualRevivalBoy
+          path: VirtualRevivalBoy-*.apk
+      - name: Publish release
+        run: gh release create "v$N" VirtualRevivalBoy-$N.apk --target "$(git rev-parse HEAD)" --title "Virtual Revival Boy $N" --notes "Download the .apk on your phone and open it to install."
